@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details | Resolve AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fb;
+            color: #17213c;
+        }
+
+        header {
+            background: #111c3b;
+            color: white;
+            padding: 21px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header-label {
+            color: #bfc9e3;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 9px;
+            color: #172554;
+            font-size: 29px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #7b8499;
+            font-size: 14px;
+        }
+
+        .ticket-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #edf0f6;
+            box-shadow: 0 5px 25px rgba(20, 35, 75, 0.05);
+        }
+
+        .ticket-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #edf0f6;
+            margin-bottom: 25px;
+        }
+
+        .ticket-top h2 {
+            margin: 0;
+            color: #243b80;
+            font-size: 21px;
+        }
+
+        .ticket-badge {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: #eef2ff;
+            color: #315bea;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .detail {
+            padding: 18px 0;
+            border-bottom: 1px solid #f0f2f7;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            margin: 0 0 9px;
+            color: #7b8499;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .value {
+            margin: 0;
+            color: #34415e;
+            font-size: 15px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-box {
+            background: #f7f8fc;
+            padding: 17px;
+            border-radius: 11px;
+        }
+
+        .info-box .label {
+            margin-bottom: 10px;
+        }
+
+        .info-box .value {
+            font-weight: bold;
+            color: #243b80;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 21px;
+            background: #315bea;
+            color: white;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back:hover {
+            background: #2346c4;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #929bad;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .container {
+                margin: 30px auto;
+                padding: 0 16px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .ticket-card {
+                padding: 22px 19px;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Resolve AI.</h2>
+    <span class="header-label">AI-Powered Support</span>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>Ticket Details</h1>
+        <p>View the information and current status of your support request.</p>
+    </div>
+
+    <section class="ticket-card">
+
+        <div class="ticket-top">
+            <h2>{{ ticket.title }}</h2>
+            <span class="ticket-badge">Support Request</span>
+        </div>
+
+        <div class="detail">
+            <p class="label">Description</p>
+            <p class="value">{{ ticket.description }}</p>
+        </div>
+
+        <div class="detail-grid">
+
+            <div class="info-box">
+                <p class="label">Category</p>
+                <p class="value">{{ ticket.get_category_display }}</p>
+            </div>
+
+            <div class="info-box">
+                <p class="label">Priority</p>
+                <p class="value">{{ ticket.get_priority_display }}</p>
+            </div>
+
+            <div class="info-box">
+                <p class="label">Current Status</p>
+                <p class="value">{{ ticket.get_status_display }}</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+</main>
+
+<footer>
+    © 2026 RESOLVE AI. All rights reserved.
+</footer>
+
+</body>
+</html>

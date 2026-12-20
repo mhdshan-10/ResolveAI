@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Ticket | Resolve AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fb;
+            color: #17213c;
+        }
+
+        header {
+            background: #111c3b;
+            color: white;
+            padding: 21px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header-label {
+            color: #bfc9e3;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 10px;
+            font-size: 29px;
+            color: #172554;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: #7b8499;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid #edf0f6;
+            box-shadow: 0 6px 25px rgba(20, 35, 75, 0.05);
+        }
+
+        .form-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #eef2ff;
+            color: #315bea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .form-heading h2 {
+            margin: 0 0 5px;
+            font-size: 19px;
+            color: #243b80;
+        }
+
+        .form-heading p {
+            margin: 0;
+            color: #8a93a7;
+            font-size: 12px;
+        }
+
+        label {
+            display: block;
+            margin: 21px 0 9px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #34415e;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce2ee;
+            border-radius: 9px;
+            font-size: 14px;
+            color: #25324d;
+            background: #fbfcff;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #5275ed;
+            box-shadow: 0 0 0 3px rgba(49, 91, 234, 0.09);
+            background: white;
+        }
+
+        textarea {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 13px;
+            margin: 7px 0 0;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #315bea;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2346c4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(49, 91, 234, 0.2);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 23px;
+            color: #315bea;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #929bad;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .header-label {
+                font-size: 11px;
+            }
+
+            .container {
+                margin: 30px auto;
+                padding: 0 16px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .form-card {
+                padding: 23px 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Resolve AI.</h2>
+        <span class="header-label">AI-Powered Support</span>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+            <h1>Submit a Ticket</h1>
+            <p class="subtitle">
+                Tell us about the issue you're facing. SYNEX AI will analyse
+                your request and help provide a suitable solution.
+            </p>
+        </div>
+
+        <section class="form-card">
+
+            <div class="form-heading">
+                <div class="form-icon">✦</div>
+                <div>
+                    <h2>Support Request</h2>
+                    <p>Provide the details of your issue below.</p>
+                </div>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+
+                <button type="submit">Submit Ticket →</button>
+            </form>
+
+        </section>
+
+        <a href="/" class="back">← Back to Dashboard</a>
+
+    </main>
+
+    <footer>
+        © 2026 RESOLVE AI. All rights reserved.
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Ticket | Resolve AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            padding: 30px 20px;
+            color: #17213c;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(20, 35, 75, 0.07);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7b8499;
+            margin-bottom: 25px;
+        }
+
+        .ticket-info {
+            background: #f4f6fb;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce1ec;
+            border-radius: 8px;
+            background: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #315bea;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2346c4;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #315bea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Assign Ticket</h1>
+
+        <p class="subtitle">
+            Select a support agent to handle this issue.
+        </p>
+
+        <div class="ticket-info">
+            <strong>Ticket:</strong> {{ ticket.title }}
+            <br><br>
+            <strong>Reported By:</strong> {{ ticket.created_by.username }}
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Select Support Agent</label>
+
+            <select name="agent" required>
+                <option value="">Choose an agent</option>
+
+                {% for agent in agents %}
+                    <option value="{{ agent.id }}">
+                        {{ agent.username }}
+                    </option>
+                {% empty %}
+                    <option value="" disabled>
+                        No support agents available
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Assign Ticket</button>
+        </form>
+
+        <a href="/all-tickets/" class="back">
+            ← Back to All Tickets
+        </a>
+
+    </div>
+
+</body>
+</html>

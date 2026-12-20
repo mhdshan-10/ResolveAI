@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Resolve AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(ellipse at 15% 20%, #263b70 0%, transparent 45%),
+                radial-gradient(ellipse at 85% 80%, #30245e 0%, transparent 45%),
+                #090f20;
+            padding: 25px;
+            overflow-x: hidden;
+        }
+
+        .watermark {
+            position: fixed;
+            font-size: clamp(70px, 15vw, 190px);
+            font-weight: 800;
+            letter-spacing: 10px;
+            color: rgba(255,255,255,0.025);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            padding: 45px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 22px;
+            background: rgba(18, 28, 52, 0.88);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+            backdrop-filter: blur(18px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #ffffff;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-mark {
+            color: #82aaff;
+            font-size: 37px;
+            line-height: 1;
+        }
+
+        .heading {
+            color: #ffffff;
+            text-align: center;
+            margin-top: 38px;
+            font-size: 29px;
+        }
+
+        .subtitle {
+            color: #9ba9c4;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            margin-bottom: 34px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            color: #dce5f8;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #354462;
+            border-radius: 10px;
+            outline: none;
+            background: #111c34;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #71809d;
+        }
+
+        input:focus {
+            border-color: #638cff;
+            box-shadow: 0 0 0 3px rgba(99,140,255,0.12);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #91a7d4;
+            cursor: pointer;
+            font-size: 12px;
+            width: auto;
+            padding: 5px;
+        }
+
+        .error {
+            color: #ff8c9b;
+            font-size: 13px;
+            margin-bottom: 18px;
+            padding: 11px;
+            background: rgba(220,53,69,0.12);
+            border-radius: 8px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(110deg, #4778f5, #7655dc);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(80,110,240,0.3);
+        }
+
+        .footer {
+            text-align: center;
+            color: #75839e;
+            font-size: 11px;
+            margin-top: 35px;
+            letter-spacing: 0.4px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 32px 24px;
+            }
+
+            .heading {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="watermark">RESOLVE AI</div>
+
+    <div class="login-container">
+
+        <div class="brand">
+            <span class="brand-mark">✦</span>
+            <span>RESOLVE AI</span>
+        </div>
+
+        <h2 class="heading">Welcome Back</h2>
+
+        <p class="subtitle">
+            Login to your account and continue
+            your intelligent support experience.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <p class="error">
+                    Invalid username or password.
+                    Please try again.
+                </p>
+            {% endif %}
+
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword()"
+                    >
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button type="submit" class="login-button">
+                Sign In
+            </button>
+
+        </form>
+
+        <div class="footer">
+            © 2026 RESOLVE AI. All rights reserved.
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.querySelector(".toggle-password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>

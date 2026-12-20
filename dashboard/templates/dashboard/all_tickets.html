@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Tickets | Resolve AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #f4f6fb;
+            color: #17213c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header p {
+            color: #7b8499;
+        }
+
+        a {
+            color: #315bea;
+            text-decoration: none;
+        }
+
+        .table-box {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            overflow-x: auto;
+            box-shadow: 0 4px 18px rgba(20, 35, 75, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f6;
+            font-size: 13px;
+        }
+
+        th {
+            color: #7b8499;
+            font-weight: bold;
+        }
+
+        td {
+            color: #303b55;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #7b8499;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div>
+                <h1>All Tickets</h1>
+                <p>Monitor and manage all reported issues.</p>
+            </div>
+
+            <a href="/">← Admin Dashboard</a>
+        </div>
+
+        <div class="table-box">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Created By</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Assigned Agent</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for ticket in tickets %}
+                    <tr>
+                        <td>{{ ticket.title }}</td>
+                        <td>{{ ticket.created_by.username }}</td>
+                        <td>{{ ticket.get_category_display }}</td>
+                        <td>{{ ticket.get_priority_display }}</td>
+                        <td>{{ ticket.get_status_display }}</td>
+                        <td>
+                            {% if ticket.assigned_to %}
+                                {{ ticket.assigned_to.username }}
+                            {% else %}
+                                Not Assigned
+                            {% endif %}
+                        </td>
+
+<td>
+    <a href="{% url 'assign_ticket' ticket.id %}">
+        Assign
+    </a>
+</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No tickets have been submitted yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

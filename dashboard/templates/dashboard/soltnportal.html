@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Solution Portal | Resolve AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fc;
+            color: #17213c;
+        }
+
+        header {
+            background: #111c3b;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header-label {
+            color: #bfc9e3;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin: 0 0 9px;
+            color: #172554;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #7b8499;
+            line-height: 1.6;
+        }
+
+        .ticket-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #edf0f6;
+            box-shadow: 0 4px 20px rgba(20, 35, 75, 0.045);
+            margin-bottom: 25px;
+        }
+
+        .ticket-label {
+            color: #7b8499;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 10px;
+        }
+
+        .ticket-title {
+            color: #243b80;
+            font-size: 21px;
+            margin: 0;
+        }
+
+        .ai-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #e8edfa;
+            box-shadow: 0 5px 24px rgba(20, 35, 75, 0.05);
+        }
+
+        .ai-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .ai-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2ff;
+            color: #315bea;
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        .ai-heading h2 {
+            margin: 0 0 5px;
+            color: #243b80;
+            font-size: 20px;
+        }
+
+        .ai-heading p {
+            margin: 0;
+            color: #7b8499;
+            font-size: 13px;
+        }
+
+        .ai-status {
+            display: inline-block;
+            padding: 7px 13px;
+            background: #eaf8ef;
+            color: #21834b;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .result {
+            background: #f5f7ff;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e8edff;
+            line-height: 1.9;
+            color: #475569;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .result p {
+            margin: 0 0 12px;
+        }
+
+        .result p:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 21px;
+            background: #315bea;
+            color: white;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #2346c4;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #172554;
+        }
+
+        .btn-secondary:hover {
+            background: #263b70;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #929bad;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .container {
+                margin: 28px auto;
+                padding: 0 16px;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .ticket-card,
+            .ai-card {
+                padding: 20px;
+            }
+
+            .result {
+                padding: 17px;
+            }
+
+            .footer-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Resolve AI.</h2>
+    <span class="header-label">AI-Powered Support</span>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>AI Solution Portal</h1>
+        <p>Your support request has been analysed by SYNEX AI.</p>
+    </div>
+
+    <section class="ticket-card">
+        <p class="ticket-label">Submitted Support Request</p>
+        <h2 class="ticket-title">{{ ticket.title }}</h2>
+    </section>
+
+    <section class="ai-card">
+
+        <div class="ai-heading">
+            <div class="ai-icon">✦</div>
+            <div>
+                <h2>SYNEX AI Analysis</h2>
+                <p>Intelligent issue analysis and recommendations</p>
+            </div>
+        </div>
+
+        <div class="ai-status">✓ Analysis Available</div>
+
+        <div class="result">
+            {% if ticket.ai_analysis %}
+                {{ ticket.ai_analysis|linebreaks }}
+            {% else %}
+                AI analysis is not available yet.
+            {% endif %}
+        </div>
+
+    </section>
+
+    <div class="footer-actions">
+        <a href="{% url 'home' %}" class="btn">Back to Dashboard</a>
+        <a href="{% url 'my_tickets' %}" class="btn btn-secondary">My Tickets</a>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 RESOLVE AI. All rights reserved.
+</footer>
+
+</body>
+</html>

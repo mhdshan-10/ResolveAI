@@ -1,0 +1,266 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolve AI | SYNEX Assistant</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="chat-layout">
+
+    <aside class="chat-sidebar">
+        <h2>✦ RESOLVE AI</h2>
+
+        <a class="new-chat-link" href="{% url 'support_chat' %}">
+            + New Conversation
+        </a>
+
+        <a href="/">⌂ Dashboard</a>
+
+        <h4 class="history-title">Recent Conversations</h4>
+
+        <div class="conversation-list">
+
+            {% for item in conversations %}
+                <a
+                    href="{% url 'support_chat' %}?conversation_id={{ item.id }}"
+                    class="{% if conversation.id == item.id %}active-conversation{% endif %}"
+                >
+                    {{ item.title }}
+                </a>
+            {% empty %}
+                <p>No conversations yet.</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>✦ SYNEX AI Assistant</p>
+            <span>Powered by Llama 3.2</span>
+        </div>
+    </aside>
+
+    <main class="chat-main">
+
+        <header class="chat-header">
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">
+                ☰
+            </button>
+
+            <div>
+                <h3>AI Support Assistant</h3>
+                <p>
+                    <span class="online-dot"></span>
+                    SYNEX is online and ready to help
+                </p>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle" type="button">
+                🌙
+            </button>
+
+        </header>
+
+        <section class="chat-content">
+
+            {% if not messages %}
+
+                <div class="welcome-message">
+
+                    <div class="welcome-robot">
+
+                        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+
+                            <defs>
+                                <linearGradient id="robotBody" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="100%" stop-color="#b9d5ff"/>
+                                </linearGradient>
+
+                                <linearGradient id="robotBlue" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#58a4ff"/>
+                                    <stop offset="100%" stop-color="#174bd5"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Antenna -->
+                            <path d="M150 35 V17" stroke="#2477ee" stroke-width="7" stroke-linecap="round"/>
+                            <circle cx="150" cy="12" r="10" fill="#55a5ff"/>
+
+                            <!-- Head -->
+                            <rect x="55" y="48" width="190" height="145" rx="52"
+                                  fill="url(#robotBody)" stroke="#75aaff" stroke-width="5"/>
+
+                            <!-- Side headphones -->
+                            <rect x="42" y="95" width="24" height="65" rx="12" fill="url(#robotBlue)"/>
+                            <rect x="234" y="95" width="24" height="65" rx="12" fill="url(#robotBlue)"/>
+
+                            <!-- Face -->
+                            <rect x="76" y="68" width="148" height="105" rx="38" fill="#07152f"/>
+
+                            <!-- Eyes -->
+                            <path d="M103 116 Q116 92 129 116"
+                                  fill="none" stroke="#55baff" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M171 116 Q184 92 197 116"
+                                  fill="none" stroke="#55baff" stroke-width="8" stroke-linecap="round"/>
+
+                            <!-- Smile -->
+                            <path d="M129 139 Q150 158 171 139"
+                                  fill="none" stroke="#55baff" stroke-width="7" stroke-linecap="round"/>
+
+                            <!-- Neck -->
+                            <rect x="125" y="190" width="50" height="22" rx="10" fill="#174bd5"/>
+
+                            <!-- Body -->
+                            <rect x="77" y="210" width="146" height="75" rx="35"
+                                  fill="url(#robotBody)" stroke="#75aaff" stroke-width="4"/>
+
+                            <!-- Chest logo -->
+                            <circle cx="150" cy="245" r="23" fill="url(#robotBlue)"/>
+                            <text x="150" y="253" text-anchor="middle"
+                                  font-size="25" font-weight="bold" fill="white">S</text>
+
+                            <!-- Arms -->
+                            <rect x="51" y="215" width="25" height="58" rx="12"
+                                  fill="url(#robotBlue)" transform="rotate(15 51 215)"/>
+                            <rect x="224" y="215" width="25" height="58" rx="12"
+                                  fill="url(#robotBlue)" transform="rotate(-15 224 215)"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="welcome-text">
+                        <span class="welcome-label">✦ YOUR AI SUPPORT PARTNER</span>
+
+                        <h1>Hello! I'm SYNEX 👋</h1>
+
+                        <h2>Your AI Support Assistant</h2>
+
+                        <p>
+                            Describe your technical issue and I'll help you
+                            find a solution.
+                        </p>
+
+                        <div class="welcome-badge">
+                            ✦ Powered by Llama 3.2
+                        </div>
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+            {% for msg in messages %}
+
+                <div class="message {% if msg.role == 'user' %}user-message{% else %}ai-message{% endif %}">
+
+                    {% if msg.role == 'assistant' %}
+
+                        <div class="synex-avatar">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="13" y="18" width="74" height="60" rx="23"
+                                      fill="#dceaff" stroke="#5295ff" stroke-width="3"/>
+                                <rect x="23" y="27" width="54" height="42" rx="15"
+                                      fill="#081a39"/>
+                                <path d="M34 46 Q40 34 46 46 M55 46 Q61 34 67 46"
+                                      fill="none" stroke="#55baff" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M43 55 Q50 62 57 55"
+                                      fill="none" stroke="#55baff" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M50 18 V10" stroke="#5295ff" stroke-width="4"/>
+                                <circle cx="50" cy="8" r="5" fill="#5295ff"/>
+                            </svg>
+                        </div>
+
+                        <div class="ai-message-content">
+                            <strong>✦ SYNEX</strong>
+                            <p>{{ msg.content }}</p>
+                        </div>
+
+                    {% else %}
+
+                        <p>{{ msg.content }}</p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <footer class="chat-footer">
+
+            <form method="POST" class="chat-form">
+                {% csrf_token %}
+
+                <input type="hidden" name="conversation_id" value="{{ conversation.id }}">
+
+                <textarea
+                    name="message"
+                    placeholder="Describe your technical issue..."
+                    required
+                ></textarea>
+
+                <button type="submit">➤</button>
+            </form>
+
+            <p>Resolve AI can make mistakes. Please verify important solutions.</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{% static 'js/theme.js' %}"></script>
+
+<script>
+
+    const messageBox = document.querySelector('.chat-form textarea');
+    const chatForm = document.querySelector('.chat-form');
+    const sendButton = chatForm.querySelector('button');
+
+    messageBox.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            chatForm.requestSubmit();
+        }
+    });
+
+    chatForm.addEventListener('submit', function() {
+        sendButton.disabled = true;
+        sendButton.textContent = '...';
+        sendButton.style.opacity = '0.6';
+    });
+
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            const messages = document.querySelector('.chat-content');
+            const latestMessage = messages.lastElementChild;
+
+            if (latestMessage) {
+                latestMessage.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'end'
+                });
+            }
+        }, 500);
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const chatSidebar = document.querySelector('.chat-sidebar');
+
+    mobileMenuBtn.addEventListener('click', function() {
+        chatSidebar.classList.toggle('open');
+    });
+
+</script>
+
+</body>
+</html>

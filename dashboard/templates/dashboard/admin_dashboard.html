@@ -1,0 +1,1103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Resolve AI</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --background: #f4f6fb;
+            --surface: #ffffff;
+            --text: #17213c;
+            --heading: #172554;
+            --muted: #818ba1;
+            --border: #e9edf5;
+            --table-head: #f5f7ff;
+            --hover: #fafbff;
+            --input-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --background: #0b1120;
+            --surface: #151f32;
+            --text: #edf3ff;
+            --heading: #edf3ff;
+            --muted: #9aa9c2;
+            --border: #29354a;
+            --table-head: #202d47;
+            --hover: #1c2940;
+            --input-bg: #202d47;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            transition: background 0.25s, color 0.25s;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #111a35;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 28px 20px;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: 0.3s ease;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 45px;
+            letter-spacing: 0.3px;
+        }
+
+        .logo span {
+            color: #6385ff;
+        }
+
+        .menu-title {
+            color: #8792b1;
+            font-size: 11px;
+            margin: 25px 10px 12px;
+            letter-spacing: 1px;
+        }
+
+        .menu a {
+            display: block;
+            color: #c4cbe0;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .menu a.active,
+        .menu a:hover {
+            background: #263b70;
+            color: white;
+        }
+
+        .menu form {
+            margin: 0;
+        }
+
+        .menu form .logout-link {
+            display: block;
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #c4cbe0;
+            text-align: left;
+            padding: 14px;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .menu form .logout-link:hover {
+            background: #263b70;
+            color: white;
+        }
+
+        
+
+
+        .main {
+            margin-left: 250px;
+            padding: 35px 40px;
+            max-width: 1700px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            color: var(--heading);
+            letter-spacing: -0.5px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile {
+            background: var(--surface);
+            padding: 12px 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            color: var(--text);
+            box-shadow: 0 4px 14px rgba(20, 35, 75, 0.04);
+        }
+
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 19px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.06);
+        }
+
+        .mobile-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #menuBtn {
+            display: block;
+            background: transparent;
+            color: var(--text);
+            border: none;
+            box-shadow: none;
+            padding: 5px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .overlay {
+            display: none;
+        }
+
+        
+
+
+        .welcome {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #1c347d, #315bea, #7185f6);
+            color: white;
+            padding: 38px;
+            border-radius: 18px;
+            margin-bottom: 38px;
+            box-shadow: 0 12px 28px rgba(49, 91, 234, 0.18);
+        }
+
+        .welcome::before {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            right: 100px;
+            bottom: -130px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.07);
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            right: -65px;
+            top: -100px;
+            border: 35px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+
+        .welcome h2 {
+            margin-bottom: 11px;
+            font-size: 26px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome p {
+            color: #e0e7ff;
+            font-size: 14px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 9px 14px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        
+
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 19px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: var(--heading);
+        }
+
+        .section-subtitle {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        
+
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 18px rgba(20, 35, 75, 0.045);
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(20, 35, 75, 0.09);
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            right: -35px;
+            bottom: -40px;
+            border-radius: 50%;
+            background: rgba(49, 91, 234, 0.035);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 19px;
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            font-size: 20px;
+        }
+
+        .blue {
+            background: #eef2ff;
+            color: #315bea;
+        }
+
+        .orange {
+            background: #fff4e8;
+            color: #e58b28;
+        }
+
+        .green {
+            background: #e9f9f0;
+            color: #22945a;
+        }
+
+        .purple {
+            background: #f2edff;
+            color: #8055d9;
+        }
+
+        .card-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .card h2 {
+            font-size: 32px;
+            color: var(--heading);
+            font-weight: bold;
+        }
+
+        .card-note {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+
+
+        /* Analytics */
+        .analytics-section {
+            margin-top: 38px;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .chart-card {
+            background: var(--surface);
+            padding: 27px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 18px rgba(20, 35, 75, 0.04);
+            min-width: 0;
+            transition: 0.2s;
+        }
+
+        .chart-card:hover {
+            box-shadow: 0 9px 23px rgba(20, 35, 75, 0.07);
+        }
+
+        .chart-card h3 {
+            font-size: 16px;
+            color: var(--heading);
+            margin-bottom: 8px;
+        }
+
+        .chart-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 23px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+        }
+
+
+
+
+        /* SYNEX Insights */
+        .synex-insights {
+            background: var(--surface);
+            padding: 27px;
+            margin-top: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 18px rgba(20, 35, 75, 0.04);
+        }
+
+        .synex-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 23px;
+        }
+
+        .synex-icon {
+            width: 46px;
+            height: 46px;
+            background: #e9edff;
+            color: #315bea;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .synex-heading h3 {
+            color: var(--heading);
+            margin-bottom: 5px;
+            font-size: 20px;
+        }
+
+        .synex-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .synex-content {
+            background: var(--table-head);
+            padding: 23px;
+            border-radius: 12px;
+            border-left: 4px solid #315bea;
+        }
+
+        .synex-content h4 {
+            color: var(--heading);
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .synex-content p {
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 13px;
+            margin-bottom: 19px;
+        }
+
+        .synex-status {
+            display: inline-block;
+            color: #315bea;
+            background: #e9edff;
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+
+
+        /* Agent Performance */
+        .agent-performance {
+            background: var(--surface);
+            padding: 27px;
+            margin-top: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 18px rgba(20, 35, 75, 0.04);
+        }
+
+        .performance-heading {
+            margin-bottom: 22px;
+        }
+
+        .performance-heading h3 {
+            color: var(--heading);
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .performance-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .performance-table {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .performance-table table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+
+        .performance-table th,
+        .performance-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .performance-table th {
+            color: var(--heading);
+            background: var(--table-head);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .performance-table tbody tr:hover {
+            background: var(--hover);
+        }
+
+        .performance-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        
+
+
+        .activity {
+            background: var(--surface);
+            margin-top: 32px;
+            padding: 27px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 18px rgba(20, 35, 75, 0.04);
+        }
+
+        .activity-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: #eef2ff;
+            color: #315bea;
+            font-size: 19px;
+        }
+
+        .activity-heading h3 {
+            font-size: 18px;
+            color: var(--heading);
+        }
+
+        .activity p {
+            color: var(--muted);
+            font-size: 13px;
+            padding: 19px;
+            background: var(--table-head);
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 32px 15px 12px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Tablet */
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main {
+                padding: 30px;
+            }
+        }
+
+        /* In Mobiles */
+        @media (max-width: 600px) {
+            .sidebar {
+                left: -270px;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            #menuBtn {
+                display: block;
+            }
+
+            .overlay.active {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.45);
+                z-index: 999;
+            }
+
+            .logo {
+                margin-bottom: 25px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px 16px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                margin-bottom: 25px;
+            }
+
+            .topbar h1 {
+                font-size: 24px;
+            }
+
+            .topbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .profile {
+                padding: 10px 14px;
+            }
+
+            .welcome {
+                padding: 27px 21px;
+                margin-bottom: 30px;
+            }
+
+            .welcome h2 {
+                font-size: 21px;
+            }
+
+            .welcome p {
+                font-size: 13px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card {
+                padding: 21px;
+            }
+
+            .chart-container {
+                height: 250px;
+            }
+
+            .synex-insights,
+            .agent-performance,
+            .activity {
+                padding: 20px;
+            }
+
+            .synex-content {
+                padding: 18px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .performance-table th,
+            .performance-table td {
+                padding: 13px;
+                font-size: 13px;
+            }
+        }
+
+        @media (min-width: 601px) {
+            #menuBtn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Resolve<span>AI.</span></div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="menu">
+            <a href="#" class="active">Dashboard</a>
+            <a href="{% url 'all_tickets' %}">All Tickets</a>
+            <a href="{% url 'users_list' %}">Users</a>
+            <a href="{% url 'agents_list' %}">Support Agents</a>
+            <a href="{% url 'analytics' %}">Analytics</a>
+            <a href="{% url 'support_chat' %}">AI Chatbot</a>
+        </nav>
+
+        <p class="menu-title">SYSTEM</p>
+
+        <nav class="menu">
+            <a href="{% url 'settings_page' %}">Settings</a>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-link">Logout</button>
+            </form>
+        </nav>
+    </aside>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div class="mobile-menu">
+                <button id="menuBtn" onclick="toggleSidebar()">☰</button>
+                <h1>Control Center</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="profile">
+                    Admin | {{ request.user.username }}
+                </div>
+
+                <button class="theme-toggle" id="themeToggle" type="button">
+                    🌙
+                </button>
+            </div>
+        </div>
+
+        <section class="welcome">
+            <h2>Welcome back, {{ request.user.username }}</h2>
+
+            <p>
+                Manage your platform and monitor support activities
+                from your central administration workspace.
+            </p>
+
+            <span class="welcome-tag">✦ RESOLVE AI ADMINISTRATION</span>
+        </section>
+
+        <div class="section-heading">
+            <h3 class="section-title">Platform Overview</h3>
+            <span class="section-subtitle">Your system at a glance</span>
+        </div>
+
+        <section class="stats">
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-icon blue">▣</span>
+                </div>
+
+                <p class="card-label">Total Tickets</p>
+                <h2>{{ total_tickets }}</h2>
+                <p class="card-note">All submitted support requests</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-icon orange">◷</span>
+                </div>
+
+                <p class="card-label">Open Tickets</p>
+                <h2>{{ open_tickets }}</h2>
+                <p class="card-note">Requests awaiting resolution</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-icon green">✓</span>
+                </div>
+
+                <p class="card-label">Resolved Tickets</p>
+                <h2>{{ resolved_tickets }}</h2>
+                <p class="card-note">Successfully completed requests</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-icon purple">♙</span>
+                </div>
+
+                <p class="card-label">Total Users</p>
+                <h2>{{ total_users }}</h2>
+                <p class="card-note">Registered platform users</p>
+            </div>
+
+        </section>
+
+        <section class="analytics-section">
+
+            <div class="section-heading">
+                <h3 class="section-title">Ticket Analytics</h3>
+                <span class="section-subtitle">Live database statistics</span>
+            </div>
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+                    <h3>Ticket Status Distribution</h3>
+                    <p>Overview of current ticket statuses</p>
+
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Ticket Category Distribution</h3>
+                    <p>Support requests grouped by category</p>
+
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="synex-insights">
+
+            <div class="synex-heading">
+                <div class="synex-icon">✦</div>
+
+                <div>
+                    <h3>SYNEX AI Insights</h3>
+                    <p>Intelligent support overview</p>
+                </div>
+            </div>
+
+            <div class="synex-content">
+                <h4>Dashboard Overview</h4>
+
+                <p>
+                    SYNEX is monitoring your support activities.
+                    Currently, there are {{ total_tickets }} total tickets,
+                    {{ open_tickets }} open tickets and
+                    {{ resolved_tickets }} resolved tickets.
+                </p>
+
+                <span class="synex-status">✦ SYNEX Monitoring Active</span>
+            </div>
+
+        </section>
+
+        <section class="agent-performance">
+
+            <div class="performance-heading">
+                <h3>Agent Performance Overview</h3>
+                <p>Monitor your support team's activity</p>
+            </div>
+
+            <div class="performance-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Agent Name</th>
+                            <th>Assigned Tickets</th>
+                            <th>Resolved Tickets</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for agent in agent_performance %}
+                        <tr>
+                            <td>{{ agent.name }}</td>
+                            <td>{{ agent.assigned_count }}</td>
+                            <td>{{ agent.resolved_count }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3">No support agents available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="activity">
+
+            <div class="activity-heading">
+                <div class="activity-icon">◷</div>
+                <h3>Recent Activity</h3>
+            </div>
+
+            <p>No recent activities to display.</p>
+
+        </section>
+
+        <footer>
+            ©️ 2026 RESOLVE AI. All rights reserved.
+        </footer>
+
+    </main>
+
+    <!-- Django chart data -->
+    {{ status_labels|json_script:"status-labels" }}
+    {{ status_values|json_script:"status-values" }}
+    {{ category_labels|json_script:"category-labels" }}
+    {{ category_values|json_script:"category-values" }}
+
+    <script>
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        // Read chart data from Django
+        const statusLabels = JSON.parse(
+            document.getElementById('status-labels').textContent
+        );
+
+        const statusValues = JSON.parse(
+            document.getElementById('status-values').textContent
+        );
+
+        const categoryLabels = JSON.parse(
+            document.getElementById('category-labels').textContent
+        );
+
+        const categoryValues = JSON.parse(
+            document.getElementById('category-values').textContent
+        );
+
+        // Ticket Status Doughnut Chart
+        const statusChart = new Chart(document.getElementById('statusChart'), {
+            type: 'doughnut',
+
+            data: {
+                labels: statusLabels,
+
+                datasets: [{
+                    data: statusValues,
+                    backgroundColor: [
+                        '#f59e0b',
+                        '#315bea',
+                        '#22a06b'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 8
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true,
+                            color: '#596579'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Ticket Category Bar Chart
+        const categoryChart = new Chart(document.getElementById('categoryChart'), {
+            type: 'bar',
+
+            data: {
+                labels: categoryLabels,
+
+                datasets: [{
+                    label: 'Number of Tickets',
+                    data: categoryValues,
+
+                    backgroundColor: [
+                        '#315bea',
+                        '#8b5cf6',
+                        '#22a06b',
+                        '#f59e0b'
+                    ],
+
+                    borderRadius: 7,
+                    borderSkipped: false
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0,
+                            stepSize: 1,
+                            color: '#818ba1'
+                        },
+                        grid: {
+                            color: '#edf0f6'
+                        }
+                    },
+
+                    x: {
+                        ticks: {
+                            color: '#818ba1'
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Update chart colours when theme changes
+        function updateChartTheme() {
+            const darkMode =
+                document.documentElement.getAttribute('data-theme') === 'dark';
+
+            const textColor = darkMode ? '#edf3ff' : '#596579';
+            const mutedColor = darkMode ? '#9aa9c2' : '#818ba1';
+            const gridColor = darkMode ? '#29354a' : '#edf0f6';
+
+            statusChart.options.plugins.legend.labels.color = textColor;
+
+            categoryChart.options.scales.x.ticks.color = mutedColor;
+            categoryChart.options.scales.y.ticks.color = mutedColor;
+            categoryChart.options.scales.y.grid.color = gridColor;
+
+            statusChart.update();
+            categoryChart.update();
+        }
+
+        updateChartTheme();
+
+        document.addEventListener('themeChanged', updateChartTheme);
+    </script>
+
+    <script src="{% static 'js/theme.js' %}"></script>
+
+</body>
+</html>

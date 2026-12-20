@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | Resolve AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #17213c;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .top {
+            margin-bottom: 30px;
+        }
+
+        .top h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .top p {
+            color: #818ba1;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 18px;
+            color: #315bea;
+            text-decoration: none;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(20, 35, 75, 0.04);
+        }
+
+        .card p {
+            color: #818ba1;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+        }
+
+        .activity {
+            background: white;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 14px;
+        }
+
+        .activity h3 {
+            margin-bottom: 18px;
+        }
+
+        .activity p {
+            color: #818ba1;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            body { padding: 18px; }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <h1>Platform Analytics</h1>
+        <p>Monitor ticket performance and support activity.</p>
+
+        <a href="{% url 'home' %}" class="back">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <section class="stats">
+
+        <div class="card">
+            <p>Total Tickets</p>
+            <h2>{{ total_tickets }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Open Tickets</p>
+            <h2>{{ open_tickets }}</h2>
+        </div>
+
+        <div class="card">
+            <p>In Progress</p>
+            <h2>{{ progress_tickets }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Resolved Tickets</p>
+            <h2>{{ resolved_tickets }}</h2>
+        </div>
+
+    </section>
+
+    <section class="activity">
+        <h3>Support Performance</h3>
+        <p>Total registered users: {{ total_users }}</p>
+        <p>Support agents: {{ total_agents }}</p>
+        <p>Tickets currently assigned: {{ assigned_tickets }}</p>
+    </section>
+
+</div>
+
+</body>
+</html>
